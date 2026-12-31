@@ -1,8 +1,10 @@
 # TimeControl.Tasmota
 
+[![CI](https://github.com/timecontrolaz/TimeControl.Tasmota/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/timecontrolaz/TimeControl.Tasmota/actions/workflows/ci.yml)
+
 Read and control Tasmota relays from .NET 8 and .NET 10 over local HTTP. A dropped connection leaves the relay state **unknown**. A lost write reply leaves the outcome **indeterminate**.
 
-[Русский](docs/ru.md) · [Azərbaycanca](docs/az.md) · [API and integration](docs/api.md) · [Release notes](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Русский](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/ru.md) · [Azərbaycanca](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/az.md) · [API and integration](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/api.md) · [Release notes](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/ROADMAP.md)
 
 ## Try a read first
 
@@ -79,7 +81,7 @@ await foreach (var change in reader.WatchAsync(1, TimeSpan.FromSeconds(5)))
     Console.WriteLine($"{change.State} {change.Reason}");
 ```
 
-The stream emits the initial sample, changes and recovery. Pass a cancellation token for shutdown. See the [console monitor](samples/Monitor/Program.cs) and [WPF monitor](samples/WpfMonitor/Program.cs). Both examples are read-only.
+The stream emits the initial sample, changes and recovery. Pass a cancellation token for shutdown. See the [console monitor](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/samples/Monitor/Program.cs) and [WPF monitor](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/samples/WpfMonitor/Program.cs). Both examples are read-only.
 
 ## Design
 
@@ -102,12 +104,12 @@ flowchart TD
 
 - Requires a combined `Status 0` reply with `StatusNET.Mac` and `StatusSTS`. Recognizes `POWER`, `POWER1` through `POWER32` and ON/OFF text. The channel range is a parser limit. Actual devices expose a subset.
 - Optional firmware, uptime, Wi-Fi and scalar energy readings depend on the device. Missing values remain null.
-- HTTP Basic is optional. Plain HTTP exposes credentials to anyone who can observe the traffic. No password query strings, redirects, proxies, discovery, MQTT or arbitrary commands. See [security limits](SECURITY.md).
+- HTTP Basic is optional. Plain HTTP exposes credentials to anyone who can observe the traffic. No password query strings, redirects, proxies, discovery, MQTT or arbitrary commands. See [security limits](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/SECURITY.md).
 - A MAC check helps detect accidental IP reassignment. It cannot authenticate a hostile device or make two HTTP requests atomic.
 - Tested with a loopback simulator. Physical compatibility is still unverified. See the [upstream commands](https://tasmota.github.io/docs/Commands/) and [Tasmota firmware](https://github.com/arendst/Tasmota).
 
 ## Contributing
 
-Start with [a reproducible fixture](CONTRIBUTING.md) or [report a problem](https://github.com/timecontrolaz/TimeControl.Tasmota/issues). Please keep credentials, network identifiers and raw device dumps private.
+Start with [a reproducible fixture](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/CONTRIBUTING.md) or [report a problem](https://github.com/timecontrolaz/TimeControl.Tasmota/issues). Please keep credentials, network identifiers and raw device dumps private.
 
-An independent project by Fahmin Cavadov, developer of [Time Control](https://timecontrol.az). Released under the [MIT license](LICENSE).
+An independent project by Fahmin Cavadov, developer of [Time Control](https://timecontrol.az). Released under the [MIT license](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/LICENSE).
