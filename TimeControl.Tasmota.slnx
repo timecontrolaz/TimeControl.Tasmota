@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/TimeControl.Tasmota/TimeControl.Tasmota.csproj" />
+  <Project Path="tests/Tasmota.Tests/Tasmota.Tests.csproj" />
+  <Project Path="samples/Monitor/Monitor.csproj" />
+  <Project Path="samples/WpfMonitor/WpfMonitor.csproj" />
+</Solution>
