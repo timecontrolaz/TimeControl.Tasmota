@@ -6,6 +6,14 @@ Read and control Tasmota relays from .NET 8 and .NET 10 over local HTTP. A dropp
 
 [Русский](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/ru.md) · [Azərbaycanca](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/az.md) · [API and integration](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/docs/api.md) · [Release notes](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/ROADMAP.md)
 
+## What if a relay switches but the reply never arrives?
+
+A desktop dashboard sends ON to a smart plug. The plug switches on, then Wi-Fi drops. Showing OFF would mislead the operator. Sending ON again could restart the device's timer.
+
+For developers building .NET dashboards and automation services, the client reports the uncertainty and lets the application check the current state when the connection returns. The [loopback tests](https://github.com/timecontrolaz/TimeControl.Tasmota/blob/main/tests/Tasmota.Tests/ReliabilityTests.cs) reproduce this failure and count the commands received.
+
+The [first preview](https://github.com/timecontrolaz/TimeControl.Tasmota/releases/tag/v0.1.0-preview.1) includes 59 automated test cases and [Windows and Linux CI](https://github.com/timecontrolaz/TimeControl.Tasmota/actions/runs/53041692910). Physical device validation is still pending.
+
 ## Try a read first
 
 Install the .NET 10 SDK and the .NET 8 runtime to build and test both targets. Use the source project or a local package feed. This preview has no runtime package dependencies.
